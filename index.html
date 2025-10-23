@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+
+    <style>
+        .container{
+            transform: translateY(30%);
+        }
+        input[type=text]{
+            text-align: right;
+            padding:20px;
+            width:15%;
+            border-radius: 10px;
+
+        }
+        input[type=button]{
+            background-color: rgb(67, 159, 67);
+            padding:20px;
+            margin:10px;
+            color: white;
+            border-radius: 10px;
+            border: none;
+            width:5%;
+            text-align: center;
+        }
+        input[type=button]:hover{
+            transition: .2s;
+            background-color: rgb(46, 94, 46);;
+        }
+    </style>
+    <center><div class="container">
+        <input type="text" name="Value" placeholder="0" id="out"><br>
+        <!-- <input type="button" value="." onclick="" id="btnDot">
+        <input type="button" value="C" onclick="" id="btnDot">
+        <input type="button" value="." onclick="" id="btnDot"><br> -->
+        <input type="button" value="7" onclick="" id="btn7">
+        <input type="button" value="8" onclick="" id="btn8">
+        <input type="button" value="9" onclick="" id="btn9"><br>
+        <input type="button" value="4" onclick="" id="btn4">
+        <input type="button" value="5" onclick="" id="btn5">
+        <input type="button" value="6" onclick="" id="btn6"><br>
+        <input type="button" value="1" onclick="" id="btn1">
+        <input type="button" value="2" onclick="" id="btn2">
+        <input type="button" value="3" onclick="" id="btn3"><br>
+        <input type="button" value="+" onclick="" id="btn+">
+        <input type="button" value="0" onclick="" id="btn0">
+        <input type="button" value="-" onclick="" id="btn-"><br>
+        <input type="button" value="*" onclick="" id="btn*">
+        <input type="button" value="/" onclick="" id="btn/">
+        <input type="button" value="=" onclick="" id="btn=">
+
+    </div>
+    </center>
+    
+</body>
+<script>
+        // document.addEventListener("click",e=>{
+        //     window.prompt("Enter");
+        // })
+        
+        let value=0;
+        let v1=0; 
+        let v2=0;
+        let fun;
+        let out = document.getElementById("out")
+        let btn7 = document.getElementById("btn7")
+        let btn8 = document.getElementById("btn8")
+        let btn9 = document.getElementById("btn9")
+        let btn4 = document.getElementById("btn4")
+        let btn5 = document.getElementById("btn5")
+        let btn6 = document.getElementById("btn6")
+        let btn1 = document.getElementById("btn1")
+        let btn2 = document.getElementById("btn2")
+        let btn3 = document.getElementById("btn3")
+        let btnAdd = document.getElementById("btn+")
+        let btn0 = document.getElementById("btn0")
+        let btnSub = document.getElementById("btn-")
+        let btnMul = document.getElementById("btn*")
+        let btnDiv = document.getElementById("btn/")
+        let btnEquals = document.getElementById("btn=") 
+        btn7.addEventListener('click',e=>{
+            value="7"
+            out.value+=value
+        });
+        btn8.addEventListener('click',()=>{
+            value="8"
+            out.value+=value
+        });
+        btn9.addEventListener('click',()=>{
+            value="9"
+            out.value+=value
+        });
+        btn4.addEventListener('click',()=>{
+            value="4"
+            out.value+=value
+        });
+        btn5.addEventListener('click',()=>{
+            value="5"
+            out.value+=value
+        });
+        btn6.addEventListener('click',()=>{
+            value="6"
+            out.value+=value
+        });
+        btn1.addEventListener('click',()=>{
+            value="1"
+            console.log(value)
+            out.value+=value
+        });
+        btn2.addEventListener('click',()=>{
+            value="2"
+            out.value+=value
+        });
+        btn3.addEventListener('click',()=>{
+            value="3"
+            out.value+=value
+        });
+        btnAdd.addEventListener('click',()=>{
+            v1=out.value;
+            out.value+="0-"
+            fun="+"
+        });
+        btn0.addEventListener('click',()=>{
+            value="0"
+            out.value+=value
+        });
+        btnSub.addEventListener('click',()=>{
+            v1=out.value;
+            out.value=0
+            fun="-"
+            
+        });
+        btnMul.addEventListener('click',()=>{
+            v1=out.value;
+            out.value=0
+            fun="*"
+            
+        });
+        btnDiv.addEventListener('click',()=>{
+            v1=out.value;
+            out.value=0
+            fun="/"
+            
+        });
+        btnEquals.addEventListener('click',()=>{
+            v2=out.value
+            console.log(v2)
+            console.log(v1)
+            if(fun=="+"){
+                out.value=parseFloat(v1)+parseFloat(v2)
+            }
+            else if(fun=="-"){
+                out.value=parseFloat(v1)-parseFloat(v2)
+            }
+            else if(fun=="*"){
+                out.value=parseFloat(v1)*parseFloat(v2)
+            }
+            else if(fun=="/"){
+                out.value=parseFloat(v1)/parseFloat(v2)
+            }            
+        });
+    </script>
+</html>
